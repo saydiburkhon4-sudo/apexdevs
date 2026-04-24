@@ -1,0 +1,100 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model AdminUser {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+}
+
+model SiteSettings {
+  id                 Int      @id @default(1)
+  navCtaLabel        String   @default("Start my project")
+  heroEyebrow        String   @default("Software Development Agency")
+  heroHeadline       String   @default("We build\n<em>digital products</em>\nthat scale.")
+  heroSub            String   @default("From sleek web apps to enterprise mobile platforms — apexdevs turns ambitious ideas into refined, production-ready software.")
+  heroPrimaryLabel   String   @default("Start a project")
+  heroSecondaryLabel String   @default("View our work")
+  marqueeItems       String   @default("Web Development|Mobile Apps|UI / UX Design|Product Strategy|API Integration|Performance Engineering")
+  servicesLabel      String   @default("What we do")
+  servicesTitle      String   @default("End-to-end\nsoftware craft.")
+  servicesDesc       String   @default("We work as an extension of your team — from early concept through launch and beyond. No hand-offs, no hand-waving.")
+  portfolioLabel     String   @default("Selected work")
+  portfolioTitle     String   @default("Built to last.")
+  contactLabel       String   @default("Get in touch")
+  contactTitle       String   @default("Ready to build\n<em>something great?</em>")
+  contactSub         String   @default("Tell us about your project and we'll get back to you within 24 hours.")
+  footerCopy         String   @default("© 2026 apexdevs.com")
+  accentColor        String   @default("#01fefa")
+  backgroundColor    String   @default("#0a0a0a")
+  updatedAt          DateTime @updatedAt
+}
+
+model Service {
+  id          String   @id @default(cuid())
+  sortOrder   Int      @default(0)
+  number      String
+  iconKey     String
+  name        String
+  description String
+  tags        String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Stat {
+  id        String   @id @default(cuid())
+  sortOrder Int      @default(0)
+  number    String
+  label     String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model PortfolioItem {
+  id        String   @id @default(cuid())
+  sortOrder Int      @default(0)
+  title     String
+  meta      String
+  imageUrl  String?
+  linkUrl   String?
+  featured  Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model ContactSubmission {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  service   String?
+  message   String?
+  read      Boolean  @default(false)
+  archived  Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([read])
+}
+
+model AnalyticsEvent {
+  id        String   @id @default(cuid())
+  type      String
+  path      String   @default("/")
+  meta      String?
+  sessionId String
+  referrer  String?
+  userAgent String?
+  createdAt DateTime @default(now())
+
+  @@index([type, createdAt])
+  @@index([sessionId])
+  @@index([createdAt])
+}
